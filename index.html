@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>សង្ក្រាន្តស្រុកស្រែ 🎊</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Koulen&family=Battambang:wght@400;700&display=swap');
+
+  :root {
+    --gold: #FFD700;
+    --orange: #FF6B00;
+    --red: #CC0000;
+    --blue: #0066CC;
+    --water: #00BFFF;
+    --green: #228B22;
+    --white: #FFFFF0;
+    --dark: #1a0800;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Battambang', cursive;
+    background: #1a0800;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    user-select: none;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { position: absolute; inset: 0; display: none; }
+  .screen.active { display: flex; }
+
+  /* ===== TITLE SCREEN ===== */
+  #titleScreen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #0a1628 0%, #1a0800 50%, #2d1200 100%);
+    overflow: hidden;
+  }
+
+  .title-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(255,165,0,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(0,100,200,0.1) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 80%, rgba(0,100,200,0.1) 0%, transparent 40%);
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, white, transparent),
+      radial-gradient(1px 1px at 40% 10%, white, transparent),
+      radial-gradient(1px 1px at 60% 50%, white, transparent),
+      radial-gradient(1px 1px at 80% 20%, white, transparent),
+      radial-gradient(1px 1px at 10% 70%, white, transparent),
+      radial-gradient(1px 1px at 90% 60%, rgba(255,215,0,0.8), transparent),
+      radial-gradient(2px 2px at 50% 80%, rgba(255,215,0,0.6), transparent);
+    animation: twinkle 3s infinite alternate;
+  }
+
+  @keyframes twinkle { 0%{opacity:0.6} 100%{opacity:1} }
+
+  .temple-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(180deg, transparent 0%, #0a0500 100%);
+  }
+
+  .title-content { position: relative; z-index: 10; text-align: center; }
+
+  .title-flags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+    font-size: 28px;
+    animation: wave 2s ease-in-out infinite;
+  }
+  @keyframes wave { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+
+  .game-title {
+    font-family: 'Koulen', cursive;
+    font-size: clamp(32px, 8vw, 72px);
+    color: var(--gold);
+    text-shadow:
+      0 0 20px rgba(255,215,0,0.8),
+      0 0 40px rgba(255,165,0,0.5),
+      3px 3px 0px var(--red),
+      6px 6px 0px #660000;
+    letter-spacing: 4px;
+    line-height: 1.1;
+    animation: titlePulse 2s ease-in-out infinite;
+  }
+  @keyframes titlePulse { 0%,100%{text-shadow: 0 0 20px rgba(255,215,0,0.8),0 0 40px rgba(255,165,0,0.5),3px 3px 0px var(--red),6px 6px 0px #660000} 50%{text-shadow: 0 0 30px rgba(255,215,0,1),0 0 60px rgba(255,165,0,0.8),3px 3px 0px var(--red),6px 6px 0px #660000} }
+
+  .title-sub {
+    color: #FFB84D;
+    font-size: clamp(14px, 3vw, 20px);
+    margin-top: 8px;
+    letter-spacing: 2px;
+    opacity: 0.9;
+  }
+
+  .water-drops {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .drop {
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    background: linear-gradient(180deg, transparent, var(--water));
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: falling linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes falling { 0%{transform:translateY(-20px)} 100%{transform:translateY(110vh)} }
+
+  .play-btn {
+    margin-top: 40px;
+    padding: 18px 60px;
+    font-family: 'Koulen', cursive;
+    font-size: 26px;
+    color: #1a0800;
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(255,165,0,0.6), 0 0 0 3px rgba(255,215,0,0.3);
+    transition: all 0.2s;
+    letter-spacing: 2px;
+    animation: btnGlow 1.5s ease-in-out infinite;
+  }
+  @keyframes btnGlow { 0%,100%{box-shadow:0 8px 30px rgba(255,165,0,0.6),0 0 0 3px rgba(255,215,0,0.3)} 50%{box-shadow:0 8px 40px rgba(255,165,0,0.9),0 0 0 6px rgba(255,215,0,0.5)} }
+  .play-btn:hover { transform: scale(1.05) translateY(-3px); }
+  .play-btn:active { transform: scale(0.97); }
+
+  /* ===== CHARACTER SELECT ===== */
+  #charScreen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FF6B00 0%, #CC0000 30%, #8B0000 60%, #1a0800 100%);
+  }
+
+  .char-screen-title {
+    font-family: 'Koulen', cursive;
+    font-size: clamp(22px, 5vw, 42px);
+    color: var(--gold);
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    margin-bottom: 8px;
+    letter-spacing: 3px;
+  }
+  .char-screen-sub { color: #FFD0A0; font-size: 15px; margin-bottom: 30px; opacity: 0.8; }
+
+  .char-cards {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .char-card {
+    background: linear-gradient(160deg, rgba(255,220,150,0.15), rgba(255,100,0,0.1));
+    border: 3px solid rgba(255,215,0,0.4);
+    border-radius: 20px;
+    padding: 25px 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    position: relative;
+    backdrop-filter: blur(10px);
+    min-width: 170px;
+  }
+  .char-card:hover {
+    transform: scale(1.08) translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 50px rgba(255,165,0,0.5), inset 0 0 20px rgba(255,215,0,0.1);
+  }
+  .char-card:active { transform: scale(1.0) translateY(0); }
+
+  .char-sprite {
+    font-size: 80px;
+    line-height: 1;
+    margin-bottom: 12px;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
+    animation: charFloat 3s ease-in-out infinite;
+  }
+  .char-card:nth-child(2) .char-sprite { animation-delay: -1.5s; }
+  @keyframes charFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  .char-name {
+    font-family: 'Koulen', cursive;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+  }
+  .char-desc { color: #FFD0A0; font-size: 13px; line-height: 1.5; opacity: 0.85; }
+
+  .char-outfit-badge {
+    position: absolute;
+    top: -10px; right: -10px;
+    background: linear-gradient(135deg, #FF6B00, #FFD700);
+    border-radius: 50%;
+    width: 35px; height: 35px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  }
+
+  /* ===== GAME SCREEN ===== */
+  #gameScreen {
+    flex-direction: column;
+    background: #87CEEB;
+    overflow: hidden;
+  }
+
+  /* HUD */
+  #hud {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+  }
+
+  .hud-left, .hud-right { display: flex; align-items: center; gap: 10px; }
+  .hud-center { text-align: center; }
+
+  .score-box {
+    background: rgba(0,0,0,0.5);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 4px 14px;
+    color: var(--gold);
+    font-family: 'Koulen', cursive;
+    font-size: 18px;
+  }
+
+  .health-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .health-bar-outer {
+    width: 100px;
+    height: 12px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 6px;
+    border: 2px solid #FF4444;
+    overflow: hidden;
+  }
+  .health-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, #FF0000, #FF6666);
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+
+  .ammo-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0,0,0,0.5);
+    border: 2px solid var(--water);
+    border-radius: 20px;
+    padding: 4px 12px;
+    color: var(--water);
+    font-family: 'Koulen', cursive;
+    font-size: 16px;
+  }
+
+  .weapon-toggle-btn {
+    background: linear-gradient(135deg, rgba(255,215,0,0.3), rgba(255,165,0,0.3));
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 5px 12px;
+    color: var(--gold);
+    font-family: 'Koulen', cursive;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .weapon-toggle-btn:hover { background: rgba(255,215,0,0.4); transform: scale(1.05); }
+
+  /* GAME WORLD */
+  #gameWorld {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  /* SKY */
+  .sky {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(180deg, #4FACFE 0%, #87CEEB 50%, #B0E0FF 100%);
+  }
+
+  /* SUN */
+  .sun {
+    position: absolute;
+    top: 40px; right: 120px;
+    width: 70px; height: 70px;
+    background: radial-gradient(circle, #FFF5A0 30%, #FFD700 60%, transparent 75%);
+    border-radius: 50%;
+    box-shadow: 0 0 40px #FFD700, 0 0 80px rgba(255,215,0,0.4);
+    animation: sunPulse 4s ease-in-out infinite;
+  }
+  @keyframes sunPulse { 0%,100%{box-shadow:0 0 40px #FFD700,0 0 80px rgba(255,215,0,0.4)} 50%{box-shadow:0 0 60px #FFD700,0 0 120px rgba(255,215,0,0.6)} }
+
+  /* CLOUDS */
+  .cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.85;
+    animation: cloudMove linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+  @keyframes cloudMove { 0%{transform:translateX(-200px)} 100%{transform:translateX(calc(100vw + 200px))} }
+
+  /* GROUND */
+  .ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 45%;
+    background: linear-gradient(180deg, #7EC850 0%, #5A9E30 30%, #3D7A20 100%);
+  }
+
+  /* RICE FIELD */
+  .rice-field {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 50%;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(100,180,50,0.3) 0px,
+        rgba(100,180,50,0.3) 20px,
+        rgba(150,210,80,0.3) 20px,
+        rgba(150,210,80,0.3) 40px
+      ),
+      linear-gradient(180deg, #90C040 0%, #6A9E30 40%, #4A7A20 100%);
+  }
+
+  /* ROAD */
+  .road {
+    position: absolute;
+    bottom: 120px;
+    left: 0; right: 0;
+    height: 70px;
+    background: linear-gradient(180deg, #8B7355 0%, #6B5535 100%);
+    border-top: 4px solid rgba(255,255,255,0.3);
+    border-bottom: 4px solid rgba(0,0,0,0.3);
+  }
+  .road::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,0,0.6) 0, rgba(255,255,0,0.6) 30px, transparent 30px, transparent 60px);
+    transform: translateY(-50%);
+  }
+
+  /* WOODEN HOUSE */
+  .house {
+    position: absolute;
+    bottom: 180px;
+  }
+  .house-body {
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(180deg, #C8A060 0%, #A07040 100%);
+    border: 2px solid #805030;
+    position: relative;
+  }
+  .house-roof {
+    width: 0; height: 0;
+    border-left: 70px solid transparent;
+    border-right: 70px solid transparent;
+    border-bottom: 50px solid #CC4400;
+    position: absolute;
+    top: -50px; left: -10px;
+  }
+  .house-door {
+    width: 25px; height: 40px;
+    background: #603010;
+    position: absolute;
+    bottom: 0; left: 47px;
+    border-radius: 5px 5px 0 0;
+  }
+  .house-window {
+    width: 25px; height: 20px;
+    background: #87CEEB;
+    position: absolute;
+    top: 15px;
+    border: 2px solid #805030;
+    border-radius: 3px;
+  }
+
+  /* TREES */
+  .palm-tree {
+    position: absolute;
+    bottom: 185px;
+  }
+  .palm-trunk {
+    width: 12px;
+    height: 70px;
+    background: linear-gradient(180deg, #8B6914 0%, #6B4914 100%);
+    margin: 0 auto;
+    border-radius: 6px;
+    position: relative;
+  }
+  .palm-trunk::before {
+    content: '🌴';
+    position: absolute;
+    top: -40px; left: -15px;
+    font-size: 40px;
+  }
+
+  /* WATER POND */
+  .water-pond {
+    position: absolute;
+    bottom: 130px;
+    width: 150px;
+    height: 50px;
+    background: radial-gradient(ellipse, #0099CC 0%, #006699 60%, #004477 100%);
+    border-radius: 50%;
+    border: 3px solid rgba(0,180,255,0.5);
+    animation: pondWave 2s ease-in-out infinite;
+    overflow: hidden;
+  }
+  .water-pond::after {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 10%; right: 10%;
+    height: 3px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: wave2 1.5s ease-in-out infinite;
+  }
+  @keyframes pondWave { 0%,100%{transform:scaleX(1)} 50%{transform:scaleX(1.02)} }
+  @keyframes wave2 { 0%,100%{opacity:0.4; transform:scaleX(1)} 50%{opacity:0.8; transform:scaleX(0.8)} }
+
+  /* ITEMS ON GROUND */
+  .pickup-item {
+    position: absolute;
+    font-size: 28px;
+    cursor: pointer;
+    animation: itemBounce 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+    z-index: 20;
+  }
+  @keyframes itemBounce { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-8px) rotate(5deg)} }
+  .pickup-item:hover { transform: scale(1.3) translateY(-5px); filter: drop-shadow(0 0 10px rgba(255,215,0,0.8)); }
+
+  /* PLAYER */
+  #player {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    z-index: 50;
+    transition: left 0.05s, bottom 0.1s;
+    cursor: pointer;
+  }
+  .player-body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 56px;
+    filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.5));
+    animation: playerIdle 0.8s ease-in-out infinite;
+    line-height: 1;
+  }
+  @keyframes playerIdle { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+  .player-body.walking { animation: playerWalk 0.3s ease-in-out infinite; }
+  @keyframes playerWalk { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-6px) rotate(3deg)} }
+
+  /* WATER BULLETS */
+  .water-bullet {
+    position: absolute;
+    z-index: 60;
+    font-size: 18px;
+    pointer-events: none;
+    animation: bulletFly 0.4s linear forwards;
+  }
+  @keyframes bulletFly { 0%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(0.5)} }
+
+  /* SPLASH EFFECT */
+  .splash {
+    position: absolute;
+    z-index: 70;
+    font-size: 30px;
+    pointer-events: none;
+    animation: splashAnim 0.5s ease-out forwards;
+  }
+  @keyframes splashAnim { 0%{opacity:1;transform:scale(0.5)} 50%{opacity:1;transform:scale(1.5)} 100%{opacity:0;transform:scale(2)} }
+
+  /* NPC ENEMIES */
+  .npc {
+    position: absolute;
+    z-index: 40;
+    font-size: 50px;
+    cursor: pointer;
+    transition: left 0.1s;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.4));
+  }
+  .npc.wet {
+    filter: drop-shadow(2px 4px 6px rgba(0,150,255,0.8)) brightness(0.8) hue-rotate(180deg);
+  }
+  .npc-health {
+    position: absolute;
+    top: -10px; left: 50%; transform: translateX(-50%);
+    width: 45px; height: 5px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .npc-health-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00FF44, #88FF44);
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+
+  /* SCORE POPUP */
+  .score-popup {
+    position: absolute;
+    z-index: 90;
+    font-family: 'Koulen', cursive;
+    font-size: 24px;
+    color: #FFD700;
+    text-shadow: 1px 1px 3px black;
+    pointer-events: none;
+    animation: scoreFloat 1s ease-out forwards;
+  }
+  @keyframes scoreFloat { 0%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(-60px)} }
+
+  /* JOYSTICK */
+  #joystick-area {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 200;
+  }
+  .joystick-outer {
+    width: 110px;
+    height: 110px;
+    background: rgba(255,255,255,0.15);
+    border: 3px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    position: relative;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 20px rgba(255,215,0,0.2);
+  }
+  .joystick-inner {
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(circle, rgba(255,215,0,0.9), rgba(255,140,0,0.7));
+    border: 2px solid rgba(255,215,0,0.8);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px rgba(255,165,0,0.5);
+    transition: transform 0.05s;
+  }
+  .joystick-arrows {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* ACTION BUTTONS */
+  #action-buttons {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .action-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 3px solid;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Koulen', cursive;
+    backdrop-filter: blur(5px);
+    transition: all 0.15s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+  .action-btn:active { transform: scale(0.9); opacity: 0.8; }
+
+  .btn-shoot {
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(0,150,255,0.8), rgba(0,80,180,0.6));
+    border-color: var(--water);
+    color: white;
+    box-shadow: 0 5px 20px rgba(0,150,255,0.5);
+  }
+  .btn-weapon {
+    background: radial-gradient(circle, rgba(255,215,0,0.7), rgba(255,140,0,0.5));
+    border-color: var(--gold);
+    color: #1a0800;
+    font-size: 16px;
+  }
+  .btn-encourage {
+    background: radial-gradient(circle, rgba(255,100,150,0.8), rgba(200,50,100,0.6));
+    border-color: #FF69B4;
+    color: white;
+    font-size: 14px;
+  }
+
+  /* ENCOURAGE MODAL */
+  #encourageModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+  }
+  #encourageModal.show { display: flex; }
+
+  .encourage-card {
+    background: linear-gradient(135deg, #FF1493, #FF69B4, #FFB6C1);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    max-width: 320px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(255,20,147,0.5);
+    animation: cardPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 3px solid rgba(255,255,255,0.5);
+  }
+  @keyframes cardPop { 0%{transform:scale(0.5) rotate(-5deg);opacity:0} 100%{transform:scale(1) rotate(0deg);opacity:1} }
+
+  .encourage-avatar { font-size: 100px; line-height: 1; margin-bottom: 10px; animation: heartBeat 1s ease-in-out infinite; }
+  @keyframes heartBeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+  .encourage-name { font-family: 'Koulen', cursive; font-size: 28px; color: white; text-shadow: 2px 2px 4px rgba(200,0,100,0.8); margin-bottom: 5px; }
+  .encourage-phone { font-size: 20px; color: #FFF0F5; letter-spacing: 2px; margin-bottom: 5px; background: rgba(255,255,255,0.2); border-radius: 15px; padding: 8px 20px; }
+  .encourage-msg { color: rgba(255,255,255,0.9); font-size: 14px; margin: 10px 0; }
+  .encourage-hearts { font-size: 28px; margin: 8px 0; animation: heartSpin 2s ease-in-out infinite; }
+  @keyframes heartSpin { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2) rotate(10deg)} }
+  .encourage-close {
+    margin-top: 15px;
+    padding: 10px 30px;
+    background: white;
+    color: #FF1493;
+    border: none;
+    border-radius: 25px;
+    font-family: 'Koulen', cursive;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  /* MUSIC PLAYER (hidden, just controls) */
+  .music-indicator {
+    position: absolute;
+    top: 55px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 20px;
+    padding: 3px 12px;
+    color: rgba(255,215,0,0.8);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .music-note { animation: noteFloat 1s ease-in-out infinite alternate; display: inline-block; }
+
+  /* WET EFFECT */
+  .wet-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 150;
+    display: none;
+  }
+  .wet-overlay.active {
+    display: block;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,150,255,0.15) 100%);
+    animation: wetFlash 0.3s ease-out;
+  }
+  @keyframes wetFlash { 0%{opacity:1} 100%{opacity:0} }
+
+  /* SCORE TOP */
+  .game-title-hud {
+    font-family: 'Koulen', cursive;
+    font-size: 16px;
+    color: rgba(255,215,0,0.8);
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+  /* WAVE BANNER */
+  .wave-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 200;
+    font-family: 'Koulen', cursive;
+    font-size: 48px;
+    color: white;
+    text-shadow: 3px 3px 0 #CC0000, 0 0 30px rgba(255,165,0,0.8);
+    animation: bannerAnim 2s ease-out forwards;
+    pointer-events: none;
+    text-align: center;
+  }
+  @keyframes bannerAnim { 0%{opacity:0;transform:translate(-50%,-50%) scale(0.5)} 30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} 70%{opacity:1;transform:translate(-50%,-50%) scale(1)} 100%{opacity:0;transform:translate(-50%,-50%) scale(0.8)} }
+
+  /* Floating decorations */
+  .deco-float {
+    position: absolute;
+    pointer-events: none;
+    animation: decoFloat linear infinite;
+    z-index: 5;
+    opacity: 0.7;
+  }
+  @keyframes decoFloat { 0%{transform:translateY(0) rotate(0deg)} 25%{transform:translateY(-15px) rotate(5deg)} 75%{transform:translateY(-5px) rotate(-5deg)} 100%{transform:translateY(0) rotate(0deg)} }
+
+  /* Flowers on ground */
+  .flower {
+    position: absolute;
+    font-size: 20px;
+    pointer-events: none;
+    animation: flowerSway 3s ease-in-out infinite alternate;
+  }
+  @keyframes flowerSway { 0%{transform:rotate(-5deg)} 100%{transform:rotate(5deg)} }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .char-cards { gap: 20px; }
+    .char-card { padding: 18px 20px; min-width: 140px; }
+    .char-sprite { font-size: 60px; }
+    .game-title { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WATER DROPS -->
+<div class="water-drops" id="waterDrops"></div>
+
+<!-- WET OVERLAY -->
+<div class="wet-overlay" id="wetOverlay"></div>
+
+<!-- ========== TITLE SCREEN ========== -->
+<div class="screen active" id="titleScreen">
+  <div class="title-bg"></div>
+  <div class="stars"></div>
+  <div class="title-content">
+    <div class="title-flags">🇰🇭 🎊 💦 🎊 🇰🇭</div>
+    <div class="game-title">សង្ក្រាន្ត<br>ស្រុកស្រែ</div>
+    <div class="title-sub">🌺 ចូលឆ្នាំប្រពៃណីខ្មែរ 🌺</div>
+    <button class="play-btn" onclick="showCharScreen()">▶ ចាប់ផ្ដើមលេង</button>
+  </div>
+  <!-- Temple silhouettes as emoji -->
+  <div style="position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none;z-index:5;">
+    <div style="font-size:60px;opacity:0.4">🏯</div>
+    <div style="font-size:100px;opacity:0.5">⛩️</div>
+    <div style="font-size:80px;opacity:0.4">🏯</div>
+    <div style="font-size:50px;opacity:0.3">⛩️</div>
+  </div>
+</div>
+
+<!-- ========== CHARACTER SELECT ========== -->
+<div class="screen" id="charScreen">
+  <div style="position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"60\" height=\"60\"><circle cx=\"30\" cy=\"30\" r=\"1\" fill=\"rgba(255,215,0,0.1)\"/></svg>') repeat;"></div>
+  <div style="position:relative;z-index:10;text-align:center;width:100%;padding:20px;">
+    <div class="char-screen-title">🌟 ជ្រើសរើសតួអង្គ 🌟</div>
+    <div class="char-screen-sub">ជ្រើសរើសសំលៀកបំពាក់ប្រពៃណីខ្មែររបស់អ្នក</div>
+    <div class="char-cards">
+      <div class="char-card" onclick="selectChar('male')">
+        <div class="char-outfit-badge">👘</div>
+        <div class="char-sprite">🧑‍🌾</div>
+        <div class="char-name">ប្រុស</div>
+        <div class="char-desc">ស្លៀកសំពត់ត្បូង<br>ពណ៌ខៀវ-មាស<br>💧 ល្អិត ⚡ លឿន</div>
+      </div>
+      <div class="char-card" onclick="selectChar('female')">
+        <div class="char-outfit-badge">👗</div>
+        <div class="char-sprite">👩‍🌾</div>
+        <div class="char-name">ស្រី</div>
+        <div class="char-desc">ស្លៀកសំពត់ស្ពូន<br>ពណ៌ស-ក្រហម<br>💧 ច្រើន ⚡ រឹង</div>
+      </div>
+    </div>
+    <div style="margin-top:25px;color:rgba(255,200,100,0.7);font-size:13px;">🌺 សំលៀកបំពាក់ប្រពៃណីខ្មែរ 🌺</div>
+  </div>
+</div>
+
+<!-- ========== GAME SCREEN ========== -->
+<div class="screen" id="gameScreen">
+  <!-- GAME WORLD -->
+  <div id="gameWorld">
+    <!-- SKY -->
+    <div class="sky"></div>
+    <div class="sun"></div>
+    <!-- Clouds -->
+    <div class="cloud" style="top:60px;left:-100px;width:120px;height:35px;animation-duration:25s;animation-delay:0s"><div style="position:absolute;width:60px;height:50px;border-radius:50%;background:white;top:-20px;left:20px;"></div><div style="position:absolute;width:40px;height:40px;border-radius:50%;background:white;top:-15px;left:55px;"></div></div>
+    <div class="cloud" style="top:90px;left:-200px;width:90px;height:28px;animation-duration:35s;animation-delay:-12s"><div style="position:absolute;width:45px;height:40px;border-radius:50%;background:white;top:-16px;left:15px;"></div></div>
+    <div class="cloud" style="top:40px;left:-300px;width:150px;height:40px;animation-duration:28s;animation-delay:-20s"><div style="position:absolute;width:70px;height:60px;border-radius:50%;background:white;top:-25px;left:25px;"></div><div style="position:absolute;width:50px;height:50px;border-radius:50%;background:white;top:-20px;left:75px;"></div></div>
+    <!-- GROUND -->
+    <div class="ground"></div>
+    <!-- ROAD -->
+    <div class="road"></div>
+    <!-- RICE FIELDS -->
+    <div class="rice-field"></div>
+    <!-- HOUSES -->
+    <div class="house" style="left:80px">
+      <div class="house-body">
+        <div class="house-roof"></div>
+        <div class="house-door"></div>
+        <div class="house-window" style="left:10px;"></div>
+        <div class="house-window" style="right:10px;"></div>
+      </div>
+    </div>
+    <div class="house" style="right:100px">
+      <div class="house-body" style="width:100px;background:linear-gradient(180deg,#D4A870,#B07040)">
+        <div class="house-roof" style="border-left-width:60px;border-right-width:60px;border-bottom-color:#AA3300"></div>
+        <div class="house-door"></div>
+        <div class="house-window" style="left:8px;"></div>
+      </div>
+    </div>
+    <!-- TREES -->
+    <div class="palm-tree" style="left:250px"></div>
+    <div class="palm-tree" style="left:420px"></div>
+    <div class="palm-tree" style="right:250px"></div>
+    <!-- PONDS -->
+    <div class="water-pond" style="left:170px"></div>
+    <div class="water-pond" style="right:200px;width:120px;height:40px"></div>
+    <!-- FLOWERS -->
+    <div class="flower" style="bottom:190px;left:160px">🌸</div>
+    <div class="flower" style="bottom:195px;left:350px;animation-delay:-1s">🌺</div>
+    <div class="flower" style="bottom:192px;right:180px;animation-delay:-0.5s">🌼</div>
+    <div class="flower" style="bottom:190px;left:520px;animation-delay:-2s">🌸</div>
+    <!-- DECORATIVE FLOATING ITEMS -->
+    <div class="deco-float" style="top:100px;left:100px;font-size:28px;animation-duration:4s">🎊</div>
+    <div class="deco-float" style="top:80px;right:150px;font-size:24px;animation-duration:5s;animation-delay:-2s">🎋</div>
+    <div class="deco-float" style="top:120px;left:300px;font-size:22px;animation-duration:6s;animation-delay:-1s">🧨</div>
+    <!-- PICKUP ITEMS (dynamic) -->
+    <div id="itemContainer"></div>
+    <!-- NPC container -->
+    <div id="npcContainer"></div>
+    <!-- PLAYER -->
+    <div id="player">
+      <div class="player-body" id="playerBody">🧑‍🌾</div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-left">
+      <div class="score-box">💧 <span id="scoreDisplay">0</span></div>
+      <div class="health-bar-wrap">
+        ❤️
+        <div class="health-bar-outer">
+          <div class="health-bar-inner" id="healthBar" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hud-center">
+      <div class="game-title-hud">🌊 សង្ក្រាន្តស្រុកស្រែ 🌊</div>
+      <div id="waveLabel" style="color:#FFD0A0;font-size:12px;text-align:center"></div>
+    </div>
+    <div class="hud-right">
+      <div class="ammo-box">💦 <span id="ammoDisplay">30</span></div>
+    </div>
+  </div>
+  <div class="music-indicator">
+    <span class="music-note">🎵</span>
+    <span id="songName">ម៉េចភ្លេងម៉េច</span>
+    <span class="music-note" style="animation-delay:0.5s">🎶</span>
+  </div>
+
+  <!-- JOYSTICK -->
+  <div id="joystick-area">
+    <div class="joystick-outer" id="joystickOuter">
+      <div class="joystick-inner" id="joystickKnob"></div>
+      <div class="joystick-arrows" style="color:rgba(255,255,255,0.5);font-size:18px">⊕</div>
+    </div>
+    <div style="text-align:center;color:rgba(255,255,255,0.5);font-size:11px;margin-top:5px">🕹️ ដៃ</div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div id="action-buttons">
+    <button class="action-btn btn-shoot" id="shootBtn" onclick="shoot()">💦<br><span style="font-size:10px">បាញ់</span></button>
+    <div style="display:flex;gap:10px">
+      <button class="action-btn btn-weapon" id="weaponBtn" onclick="toggleWeapon()">🔫<br><span style="font-size:10px">ប្ដូរ</span></button>
+      <button class="action-btn btn-encourage" onclick="showEncourage()">💕<br><span style="font-size:10px">លើក</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ENCOURAGE MODAL -->
+<div id="encourageModal">
+  <div class="encourage-card">
+    <div class="encourage-avatar">🌸</div>
+    <div class="encourage-name">អេស៊ីលីដា</div>
+    <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-bottom:8px">ទំនាក់ទំនង</div>
+    <div class="encourage-phone">📞 0977 977 509</div>
+    <div class="encourage-hearts">💖 💕 💗 💖</div>
+    <div class="encourage-msg">🌺 សូមជូនពរអ្នកលេងហ្គេមបានមានសុខភាពល្អ! 🌺</div>
+    <button class="encourage-close" onclick="closeEncourage()">✕ បិទ</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  GAME STATE
+// ============================================================
+let gameState = {
+  score: 0,
+  health: 100,
+  ammo: 30,
+  maxAmmo: 30,
+  playerChar: 'male',
+  playerEmoji: '🧑‍🌾',
+  weapon: 'gun', // 'gun' | 'hand'
+  playerX: 200,
+  playerY: 175,
+  facingRight: true,
+  walking: false,
+  wave: 1,
+  npcs: [],
+  items: [],
+  joystickActive: false,
+  joystickAngle: 0,
+  joystickDist: 0,
+  songs: ['ម៉េចភ្លេងម៉េច', 'សារ៉ាវ៉ាន់'],
+  currentSong: 0,
+  songTimer: null
+};
+
+const PLAYER_SPEED = 3;
+const PLAYER_MIN_X = 20;
+const PLAYER_MAX_X_RATIO = 0.85;
+const GROUND_Y = 175;
+const NPC_EMOJIS_M = ['🧑','👦','🧔','👴'];
+const NPC_EMOJIS_F = ['👩','👧','👵','🧕'];
+const ITEM_TYPES = [
+  {emoji:'💧', name:'ទឹក', type:'ammo', value:10},
+  {emoji:'🍊', name:'ផ្លែឈើ', type:'health', value:20},
+  {emoji:'⭐', name:'ផ្កាយ', type:'score', value:50},
+  {emoji:'🌺', name:'ផ្កា', type:'score', value:30},
+  {emoji:'🎊', name:'ពណ៌', type:'score', value:40},
+];
+
+// ============================================================
+//  SCREEN MANAGEMENT
+// ============================================================
+function showCharScreen() {
+  document.getElementById('titleScreen').classList.remove('active');
+  document.getElementById('charScreen').classList.add('active');
+}
+
+function selectChar(gender) {
+  gameState.playerChar = gender;
+  gameState.playerEmoji = gender === 'male' ? '🧑' : '👩';
+  document.getElementById('charScreen').classList.remove('active');
+  document.getElementById('gameScreen').classList.add('active');
+  initGame();
+}
+
+// ============================================================
+//  RAIN DROPS (title screen)
+// ============================================================
+(function createDrops() {
+  const c = document.getElementById('waterDrops');
+  for(let i=0; i<20; i++) {
+    const d = document.createElement('div');
+    d.className = 'drop';
+    d.style.left = (Math.random()*100) + '%';
+    d.style.animationDuration = (1 + Math.random()*2) + 's';
+    d.style.animationDelay = (-Math.random()*3) + 's';
+    d.style.opacity = 0.3 + Math.random()*0.4;
+    c.appendChild(d);
+  }
+})();
+
+// ============================================================
+//  INIT GAME
+// ============================================================
+function initGame() {
+  updatePlayerEmoji();
+  spawnNPCs();
+  spawnItems();
+  startSongCycle();
+  gameLoop();
+}
+
+function updatePlayerEmoji() {
+  const pb = document.getElementById('playerBody');
+  const emoji = gameState.weapon === 'gun' ? 
+    (gameState.playerChar === 'male' ? '🧑' : '👩') :
+    (gameState.playerChar === 'male' ? '🤜' : '👊');
+  pb.textContent = emoji;
+}
+
+function spawnNPCs() {
+  const world = document.getElementById('npcContainer');
+  world.innerHTML = '';
+  gameState.npcs = [];
+  const count = 3 + gameState.wave * 2;
+  for(let i=0; i<count; i++) {
+    const isM = Math.random() > 0.5;
+    const em = isM ? NPC_EMOJIS_M[Math.floor(Math.random()*4)] : NPC_EMOJIS_F[Math.floor(Math.random()*4)];
+    const x = 100 + Math.random() * (window.innerWidth * 0.7);
+    const npc = {
+      id: 'npc_'+i,
+      x, y: GROUND_Y + 15,
+      emoji: em,
+      health: 3,
+      maxHealth: 3,
+      wet: false,
+      dir: Math.random() > 0.5 ? 1 : -1,
+      speed: 0.5 + Math.random()*0.5,
+      shootTimer: 60 + Math.floor(Math.random()*120),
+      alive: true
+    };
+    gameState.npcs.push(npc);
+    const el = document.createElement('div');
+    el.className = 'npc';
+    el.id = npc.id;
+    el.style.left = npc.x + 'px';
+    el.style.bottom = npc.y + 'px';
+    el.innerHTML = `<div style="font-size:50px;line-height:1">${em}</div><div class="npc-health"><div class="npc-health-bar" style="width:100%"></div></div>`;
+    el.onclick = () => npcHit(npc.id);
+    world.appendChild(el);
+  }
+}
+
+function spawnItems() {
+  const cont = document.getElementById('itemContainer');
+  cont.innerHTML = '';
+  gameState.items = [];
+  const count = 5 + Math.floor(Math.random()*4);
+  const positions = [150,220,310,400,480,550,630,700];
+  for(let i=0; i<Math.min(count, positions.length); i++) {
+    const it = ITEM_TYPES[Math.floor(Math.random()*ITEM_TYPES.length)];
+    const item = { id:'item_'+i, ...it, x: positions[i] + Math.random()*40-20, y: GROUND_Y+20, collected: false };
+    gameState.items.push(item);
+    const el = document.createElement('div');
+    el.className = 'pickup-item';
+    el.id = item.id;
+    el.textContent = item.emoji;
+    el.style.left = item.x + 'px';
+    el.style.bottom = item.y + 'px';
+    el.onclick = () => collectItem(item.id);
+    cont.appendChild(el);
+  }
+}
+
+// ============================================================
+//  SONG CYCLE
+// ============================================================
+function startSongCycle() {
+  const el = document.getElementById('songName');
+  el.textContent = gameState.songs[gameState.currentSong];
+  gameState.songTimer = setInterval(() => {
+    gameState.currentSong = (gameState.currentSong + 1) % gameState.songs.length;
+    el.style.opacity = 0;
+    setTimeout(() => {
+      el.textContent = gameState.songs[gameState.currentSong];
+      el.style.transition = 'opacity 0.5s';
+      el.style.opacity = 1;
+    }, 300);
+  }, 8000);
+}
+
+// ============================================================
+//  JOYSTICK
+// ============================================================
+const joystickOuter = document.getElementById('joystickOuter');
+const joystickKnob = document.getElementById('joystickKnob');
+let joyOrigin = null;
+
+joystickOuter.addEventListener('touchstart', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  const r = joystickOuter.getBoundingClientRect();
+  joyOrigin = { x: r.left + r.width/2, y: r.top + r.height/2 };
+  gameState.joystickActive = true;
+}, {passive:false});
+
+joystickOuter.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if(!joyOrigin) return;
+  const t = e.touches[0];
+  const dx = t.clientX - joyOrigin.x;
+  const dy = t.clientY - joyOrigin.y;
+  const dist = Math.min(Math.sqrt(dx*dx+dy*dy), 35);
+  const angle = Math.atan2(dy, dx);
+  gameState.joystickAngle = angle;
+  gameState.joystickDist = dist;
+  joystickKnob.style.transform = `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px))`;
+  gameState.facingRight = Math.cos(angle) > 0;
+}, {passive:false});
+
+joystickOuter.addEventListener('touchend', e => {
+  e.preventDefault();
+  gameState.joystickActive = false;
+  gameState.joystickDist = 0;
+  joystickKnob.style.transform = 'translate(-50%, -50%)';
+  gameState.walking = false;
+  document.getElementById('playerBody').classList.remove('walking');
+}, {passive:false});
+
+// Mouse joystick (desktop)
+let mouseJoy = false;
+joystickOuter.addEventListener('mousedown', e => {
+  mouseJoy = true;
+  joyOrigin = { x: e.clientX, y: e.clientY };
+  gameState.joystickActive = true;
+});
+document.addEventListener('mousemove', e => {
+  if(!mouseJoy || !joyOrigin) return;
+  const dx = e.clientX - joyOrigin.x;
+  const dy = e.clientY - joyOrigin.y;
+  const dist = Math.min(Math.sqrt(dx*dx+dy*dy), 35);
+  const angle = Math.atan2(dy, dx);
+  gameState.joystickAngle = angle;
+  gameState.joystickDist = dist;
+  joystickKnob.style.transform = `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px))`;
+  gameState.facingRight = Math.cos(angle) > 0;
+});
+document.addEventListener('mouseup', () => {
+  if(mouseJoy) {
+    mouseJoy = false;
+    gameState.joystickActive = false;
+    gameState.joystickDist = 0;
+    joystickKnob.style.transform = 'translate(-50%, -50%)';
+    gameState.walking = false;
+    document.getElementById('playerBody').classList.remove('walking');
+  }
+});
+
+// Keyboard
+const keys = {};
+document.addEventListener('keydown', e => { keys[e.key] = true; });
+document.addEventListener('keyup', e => { keys[e.key] = false; });
+
+// ============================================================
+//  SHOOT
+// ============================================================
+function shoot() {
+  if(gameState.ammo <= 0) {
+    showBanner('💧 អស់ទឹក! ចាប់ 💧');
+    return;
+  }
+  gameState.ammo = Math.max(0, gameState.ammo - 1);
+  document.getElementById('ammoDisplay').textContent = gameState.ammo;
+
+  const world = document.getElementById('gameWorld');
+  const bullet = document.createElement('div');
+  bullet.className = 'water-bullet';
+  const bx = gameState.playerX + (gameState.facingRight ? 50 : 0);
+  bullet.style.left = bx + 'px';
+  bullet.style.bottom = (gameState.playerY + 40) + 'px';
+  bullet.textContent = gameState.weapon === 'gun' ? '💦' : '💧';
+  bullet.style.animation = 'none';
+  world.appendChild(bullet);
+
+  const dir = gameState.facingRight ? 1 : -1;
+  let bpos = bx;
+  const bulletInterval = setInterval(() => {
+    bpos += dir * 15;
+    bullet.style.left = bpos + 'px';
+    // check NPC hit
+    let hit = false;
+    gameState.npcs.forEach(npc => {
+      if(!npc.alive) return;
+      if(Math.abs(bpos - npc.x) < 40 && Math.abs((gameState.playerY+40) - (npc.y+25)) < 50) {
+        npcHit(npc.id);
+        hit = true;
+        createSplash(bpos, gameState.playerY+40);
+        clearInterval(bulletInterval);
+        bullet.remove();
+      }
+    });
+    if(bpos < -50 || bpos > window.innerWidth + 50) {
+      clearInterval(bulletInterval);
+      bullet.remove();
+    }
+  }, 30);
+}
+
+function createSplash(x, y) {
+  const world = document.getElementById('gameWorld');
+  const splash = document.createElement('div');
+  splash.className = 'splash';
+  splash.style.left = x + 'px';
+  splash.style.bottom = y + 'px';
+  splash.textContent = '💦';
+  world.appendChild(splash);
+  setTimeout(() => splash.remove(), 600);
+  // Wet overlay
+  const wo = document.getElementById('wetOverlay');
+  wo.classList.add('active');
+  setTimeout(() => wo.classList.remove('active'), 300);
+}
+
+// ============================================================
+//  NPC HIT
+// ============================================================
+function npcHit(id) {
+  const npc = gameState.npcs.find(n => n.id === id);
+  if(!npc || !npc.alive) return;
+  npc.health--;
+  npc.wet = true;
+  const el = document.getElementById(id);
+  if(el) {
+    el.classList.add('wet');
+    const hb = el.querySelector('.npc-health-bar');
+    if(hb) hb.style.width = (npc.health/npc.maxHealth*100) + '%';
+  }
+  if(npc.health <= 0) {
+    npc.alive = false;
+    if(el) {
+      el.style.animation = 'splashAnim 0.5s ease-out forwards';
+      el.innerHTML = '<div style="font-size:40px">💦</div>';
+      setTimeout(() => el.remove(), 600);
+    }
+    addScore(100, npc.x, npc.y+50);
+    showBanner('💦 ត្រូវហើយ! +100');
+    setTimeout(clearBanner, 1800);
+    checkWaveClear();
+  } else {
+    addScore(20, npc.x, npc.y+50);
+    setTimeout(() => {
+      if(el) el.classList.remove('wet');
+    }, 500);
+  }
+}
+
+function checkWaveClear() {
+  const alive = gameState.npcs.filter(n => n.alive).length;
+  if(alive === 0) {
+    gameState.wave++;
+    document.getElementById('waveLabel').textContent = 'ដំណាក់ ' + gameState.wave;
+    showBanner('🏆 ឈ្នះ! ដំណាក់ ' + gameState.wave);
+    setTimeout(() => {
+      clearBanner();
+      spawnNPCs();
+      spawnItems();
+    }, 2000);
+  }
+}
+
+// ============================================================
+//  COLLECT ITEMS
+// ============================================================
+function collectItem(id) {
+  const item = gameState.items.find(i => i.id === id);
+  if(!item || item.collected) return;
+  item.collected = true;
+  const el = document.getElementById(id);
+  if(el) {
+    el.style.animation = 'splashAnim 0.4s ease-out forwards';
+    setTimeout(() => el.remove(), 500);
+  }
+  if(item.type === 'ammo') {
+    gameState.ammo = Math.min(gameState.maxAmmo, gameState.ammo + item.value);
+    document.getElementById('ammoDisplay').textContent = gameState.ammo;
+    addScore(10, item.x, item.y);
+  } else if(item.type === 'health') {
+    gameState.health = Math.min(100, gameState.health + item.value);
+    updateHealthBar();
+    addScore(10, item.x, item.y);
+  } else {
+    addScore(item.value, item.x, item.y);
+  }
+}
+
+function updateHealthBar() {
+  document.getElementById('healthBar').style.width = gameState.health + '%';
+}
+
+// ============================================================
+//  SCORE
+// ============================================================
+function addScore(pts, x, y) {
+  gameState.score += pts;
+  document.getElementById('scoreDisplay').textContent = gameState.score;
+  // popup
+  const world = document.getElementById('gameWorld');
+  const pop = document.createElement('div');
+  pop.className = 'score-popup';
+  pop.textContent = '+' + pts;
+  pop.style.left = (x || gameState.playerX) + 'px';
+  pop.style.bottom = (y || gameState.playerY + 80) + 'px';
+  world.appendChild(pop);
+  setTimeout(() => pop.remove(), 1100);
+}
+
+// ============================================================
+//  WEAPON TOGGLE
+// ============================================================
+function toggleWeapon() {
+  gameState.weapon = gameState.weapon === 'gun' ? 'hand' : 'gun';
+  document.getElementById('weaponBtn').textContent = gameState.weapon === 'gun' ? '🔫\n' : '✊\n';
+  document.getElementById('weaponBtn').innerHTML = gameState.weapon === 'gun' ? '🔫<br><span style="font-size:10px">ប្ដូរ</span>' : '✊<br><span style="font-size:10px">ប្ដូរ</span>';
+  updatePlayerEmoji();
+  showBanner(gameState.weapon === 'gun' ? '🔫 កាំភ្លើងទឹក!' : '✊ ដៃ!');
+  setTimeout(clearBanner, 1200);
+}
+
+// ============================================================
+//  BANNERS
+// ============================================================
+let bannerEl = null;
+function showBanner(text) {
+  if(bannerEl) bannerEl.remove();
+  const world = document.getElementById('gameWorld');
+  bannerEl = document.createElement('div');
+  bannerEl.className = 'wave-banner';
+  bannerEl.style.animationDuration = '0s';
+  bannerEl.style.opacity = '1';
+  bannerEl.style.animation = 'bannerAnim 2s ease-out forwards';
+  bannerEl.textContent = text;
+  world.appendChild(bannerEl);
+  setTimeout(() => { if(bannerEl) bannerEl.remove(); bannerEl=null; }, 2100);
+}
+function clearBanner() { if(bannerEl) { bannerEl.remove(); bannerEl=null; } }
+
+// ============================================================
+//  NPC AI
+// ============================================================
+function updateNPCs() {
+  gameState.npcs.forEach(npc => {
+    if(!npc.alive) return;
+    const el = document.getElementById(npc.id);
+    if(!el) return;
+    npc.x += npc.dir * npc.speed;
+    if(npc.x < 60 || npc.x > window.innerWidth - 80) npc.dir *= -1;
+    el.style.left = npc.x + 'px';
+    // NPC shoot at player occasionally
+    npc.shootTimer--;
+    if(npc.shootTimer <= 0) {
+      npc.shootTimer = 80 + Math.floor(Math.random()*120);
+      npcShoot(npc);
+    }
+  });
+}
+
+function npcShoot(npc) {
+  const world = document.getElementById('gameWorld');
+  const splash = document.createElement('div');
+  splash.className = 'water-bullet';
+  splash.style.left = npc.x + 'px';
+  splash.style.bottom = (npc.y + 30) + 'px';
+  splash.textContent = '💧';
+  world.appendChild(splash);
+  const dir = npc.x > gameState.playerX ? -1 : 1;
+  let bp = npc.x;
+  let frames = 0;
+  const iv = setInterval(() => {
+    frames++;
+    bp += dir * 10;
+    splash.style.left = bp + 'px';
+    if(Math.abs(bp - gameState.playerX) < 35 && frames > 3) {
+      gameState.health = Math.max(0, gameState.health - 8);
+      updateHealthBar();
+      createSplash(gameState.playerX, gameState.playerY+40);
+      clearInterval(iv);
+      splash.remove();
+    }
+    if(frames > 60) { clearInterval(iv); splash.remove(); }
+  }, 30);
+}
+
+// ============================================================
+//  PROXIMITY ITEM PICKUP
+// ============================================================
+function checkProximityPickup() {
+  gameState.items.forEach(item => {
+    if(item.collected) return;
+    if(Math.abs(item.x - gameState.playerX) < 50) {
+      collectItem(item.id);
+    }
+  });
+}
+
+// ============================================================
+//  GAME LOOP
+// ============================================================
+function gameLoop() {
+  // Keyboard movement
+  let moved = false;
+  if(keys['ArrowLeft'] || keys['a']) {
+    gameState.playerX -= PLAYER_SPEED;
+    gameState.facingRight = false;
+    moved = true;
+  }
+  if(keys['ArrowRight'] || keys['d']) {
+    gameState.playerX += PLAYER_SPEED;
+    gameState.facingRight = true;
+    moved = true;
+  }
+  if(keys[' '] || keys['z']) shoot();
+
+  // Joystick movement
+  if(gameState.joystickActive && gameState.joystickDist > 8) {
+    const spd = PLAYER_SPEED * (gameState.joystickDist / 35);
+    gameState.playerX += Math.cos(gameState.joystickAngle) * spd;
+    gameState.playerY -= Math.sin(gameState.joystickAngle) * spd * 0.4;
+    moved = true;
+  }
+
+  // Clamp
+  gameState.playerX = Math.max(PLAYER_MIN_X, Math.min(window.innerWidth * PLAYER_MAX_X_RATIO, gameState.playerX));
+  gameState.playerY = Math.max(150, Math.min(220, gameState.playerY));
+
+  // Update player DOM
+  const player = document.getElementById('player');
+  player.style.left = gameState.playerX + 'px';
+  player.style.bottom = gameState.playerY + 'px';
+  player.style.transform = gameState.facingRight ? 'scaleX(1)' : 'scaleX(-1)';
+
+  const pb = document.getElementById('playerBody');
+  if(moved) {
+    pb.classList.add('walking');
+  } else {
+    pb.classList.remove('walking');
+  }
+
+  updateNPCs();
+  checkProximityPickup();
+
+  requestAnimationFrame(gameLoop);
+}
+
+// ============================================================
+//  ENCOURAGE MODAL
+// ============================================================
+function showEncourage() {
+  document.getElementById('encourageModal').classList.add('show');
+}
+function closeEncourage() {
+  document.getElementById('encourageModal').classList.remove('show');
+}
+
+// ============================================================
+//  INIT WAVE LABEL
+// ============================================================
+document.getElementById('waveLabel').textContent = 'ដំណាក់ 1';
+</script>
+</body>
+</html>
